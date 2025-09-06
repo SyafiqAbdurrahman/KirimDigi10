@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+﻿﻿﻿<!DOCTYPE html>
 <html lang="id" prefix="og: https://ogp.me/ns#">
 <head>
 	<meta charset="UTF-8">
@@ -1374,13 +1374,16 @@ Bpk/ibu/Saudara/i</h2>				</div>
     <script type="text/javascript" src="../wp-content/plugins/cobakekiri/includes/assets/js/qr-code-styling.js"></script>
     <div id="qr_checkin_877" class="qr_checkin"></div>
     <script type="text/javascript">
-    (() => {
-        if(!document.querySelector('.qr_checkin').hasChildNodes()) {
-            const qr_checkin_877 = new QRCodeStyling({
+    jQuery(document).on('elementor/popup/show', () => {
+        const qrContainer = document.getElementById("qr_checkin_877");
+        if (qrContainer && !qrContainer.hasChildNodes()) {
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestName = urlParams.get('to') || 'Tamu Undangan';
+            const qr_checkin_877_instance = new QRCodeStyling({
                 width: 150,
                 height: 150,
                 type: "svg",
-                data: "",
+                data: guestName.replace(/\+/g, ' '),
                 image: "",
                 qrOptions: {
             		errorCorrectionLevel: "Q"
@@ -1392,15 +1395,11 @@ Bpk/ibu/Saudara/i</h2>				</div>
                 backgroundOptions: {
                     color: "#FFF",
                 },
-                imageOptions: {
-    				imageSize: 0.3,
-                    crossOrigin: "anonymous",
-                    margin: 2
-                }
+                imageOptions: { imageSize: 0.3, crossOrigin: "anonymous", margin: 2 }
             });
-            qr_checkin_877.append(document.getElementById("qr_checkin_877"));
+            qr_checkin_877_instance.append(qrContainer);
         }
-    })()
+    });
     </script>
         				</div>
 				</div>
